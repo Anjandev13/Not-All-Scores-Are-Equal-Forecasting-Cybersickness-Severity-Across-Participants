@@ -1,6 +1,6 @@
 # Not All Scores Are Equal: Forecasting Cybersickness Severity Across Participants
 
-Code for the paper *Not All Scores Are Equal: Forecasting Cybersickness Severity Across Participants* (submitted to IEEE TVCG).
+Code for the paper *Not All Scores Are Equal: Forecasting Cybersickness Severity Across Participants*.
 
 The same Fast Motion Sickness (FMS) score can mean different levels of sickness for different people. This code forecasts cybersickness with a two-stage pipeline that does not assume FMS scores are comparable across participants:
 
@@ -35,7 +35,7 @@ The code uses the VRWalking dataset:
 
 > J. N. Setu et al., "Mazed and Confused: A Dataset of Cybersickness, Working Memory, Mental Load, Physical Load, and Attention During a Real Walking Task in VR," IEEE ISMAR 2024.
 
-The dataset is not included in this repository. The code expects one CSV file, resampled to 1 Hz (one row per second per participant), with these columns:
+The code expects one CSV file, resampled to 1 Hz (one row per second per participant), with these columns:
 
 | Group | Columns |
 |---|---|
@@ -76,8 +76,6 @@ Each run performs leave-one-participant-out cross-validation over all participan
 | Validation split | 20% of the training ranked lists |
 | Normalization | Min-max per channel, fit on the training participants of each fold |
 
-A time channel (seconds since session start, min-max scaled) is appended to each modality.
-
 ## Outputs
 
 Each run writes three files to `OUTPUT_DIR`:
@@ -87,19 +85,3 @@ Each run writes three files to `OUTPUT_DIR`:
 - `*_summary.txt`: mean Spearman and RMSE over participants.
 
 The first window of each participant is used only to compute the PIR offset, so metrics are computed from the second window onward. Spearman is undefined for participants whose FMS does not change; those participants are excluded from the mean Spearman but kept in the mean RMSE.
-
-## Citation
-
-```
-@article{dev2026notallscores,
-  title   = {Not All Scores Are Equal: Forecasting Cybersickness Severity Across Participants},
-  author  = {Dev, Anjan Kumar and Quarles, John and Tabar, Maryam},
-  journal = {IEEE Transactions on Visualization and Computer Graphics},
-  year    = {2026},
-  note    = {Under review}
-}
-```
-
-## Contact
-
-Anjan Kumar Dev, University of Texas at San Antonio (anjankumar.dev@my.utsa.edu)
